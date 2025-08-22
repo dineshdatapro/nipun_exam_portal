@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Assessment • Hetero Nipuna Training Center</title>
+    <meta name="description" content="Take assessments to evaluate your knowledge and skills in various technologies." />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <div class="brand-logo">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <span class="brand-name">Hetero Nipuna</span>
+        </div>
+        
+        <div class="nav-menu">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/exam" class="nav-link active">Assessments</a>
+          <a href="/about" class="nav-link">About</a>
+          <!-- <a href="/admin" class="nav-link">Admin</a> -->
+        </div>
+
+        <div class="nav-admin">
+          <a href="/admin" class="admin-login-btn">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin Login</span>
+          </a>
+        </div>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div class="container">
+        <div class="page-header">
+          <h1>Assessment Center</h1>
+          <p class="page-subtitle">Test your knowledge and skills in various technologies</p>
+        </div>
+
+        <div class="content">
+          <!-- Exam Selection -->
+          <div class="exam-selection">
+            <h3>Choose Your Assessment Category</h3>
+            <p class="hint">Select a main category and technology to begin your assessment</p>
+            
+            <div class="category-tabs" style="margin-bottom: var(--space-6);">
+              <button class="category-tab active" onclick="showCategory('Programming')" style="padding: var(--space-3) var(--space-4); margin-right: var(--space-2); border: none; background: var(--brand-100); color: var(--brand-700); border-radius: var(--radius-lg); cursor: pointer; font-weight: 600;">Programming</button>
+              <button class="category-tab" onclick="showCategory('Web Development')" style="padding: var(--space-3) var(--space-4); margin-right: var(--space-2); border: none; background: var(--surface-200); color: var(--text-600); border-radius: var(--radius-lg); cursor: pointer; font-weight: 600;">Web Development</button>
+              <button class="category-tab" onclick="showCategory('Database')" style="padding: var(--space-3) var(--space-4); margin-right: var(--space-2); border: none; background: var(--surface-200); color: var(--text-600); border-radius: var(--radius-lg); cursor: pointer; font-weight: 600;">Database</button>
+              <button class="category-tab" onclick="showCategory('General Knowledge')" style="padding: var(--space-3) var(--space-4); margin-right: var(--space-2); border: none; background: var(--surface-200); color: var(--text-600); border-radius: var(--radius-lg); cursor: pointer; font-weight: 600;">General Knowledge</button>
+              <button class="category-tab" onclick="showCategory('Mathematics')" style="padding: var(--space-3) var(--space-4); margin-right: var(--space-2); border: none; background: var(--surface-200); color: var(--text-600); border-radius: var(--radius-lg); cursor: pointer; font-weight: 600;">Mathematics</button>
+            </div>
+            
+            <div id="Programming" class="technology-grid active-category">
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fab fa-python"></i>
+                </div>
+                <h4>Python</h4>
+                <p>Test your Python programming knowledge</p>
+                <button class="btn btn-primary" onclick="startExam('Python')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fab fa-java"></i>
+                </div>
+                <h4>Java</h4>
+                <p>Evaluate your Java development skills</p>
+                <button class="btn btn-primary" onclick="startExam('Java')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fab fa-js"></i>
+                </div>
+                <h4>JavaScript</h4>
+                <p>Assess your JavaScript expertise</p>
+                <button class="btn btn-primary" onclick="startExam('JavaScript')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+            </div>
+
+            <div id="Web Development" class="technology-grid" style="display: none;">
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fab fa-html5"></i>
+                </div>
+                <h4>HTML & CSS</h4>
+                <p>Test your frontend development skills</p>
+                <button class="btn btn-primary" onclick="startExam('HTML')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fab fa-react"></i>
+                </div>
+                <h4>React</h4>
+                <p>Evaluate your React framework knowledge</p>
+                <button class="btn btn-primary" onclick="startExam('React')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fab fa-node-js"></i>
+                </div>
+                <h4>Node.js</h4>
+                <p>Assess your backend development skills</p>
+                <button class="btn btn-primary" onclick="startExam('Node.js')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+            </div>
+
+            <div id="Database" class="technology-grid" style="display: none;">
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-database"></i>
+                </div>
+                <h4>MySQL</h4>
+                <p>Test your MySQL database skills</p>
+                <button class="btn btn-primary" onclick="startExam('MySQL')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-server"></i>
+                </div>
+                <h4>PostgreSQL</h4>
+                <p>Evaluate your PostgreSQL knowledge</p>
+                <button class="btn btn-primary" onclick="startExam('PostgreSQL')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-leaf"></i>
+                </div>
+                <h4>MongoDB</h4>
+                <p>Assess your NoSQL database skills</p>
+                <button class="btn btn-primary" onclick="startExam('MongoDB')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+            </div>
+
+            <div id="General Knowledge" class="technology-grid" style="display: none;">
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-brain"></i>
+                </div>
+                <h4>Problem Solving</h4>
+                <p>Test your analytical thinking skills</p>
+                <button class="btn btn-primary" onclick="startExam('Problem Solving')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-comments"></i>
+                </div>
+                <h4>Communication</h4>
+                <p>Evaluate your communication skills</p>
+                <button class="btn btn-primary" onclick="startExam('Communication')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-users"></i>
+                </div>
+                <h4>Leadership</h4>
+                <p>Assess your leadership capabilities</p>
+                <button class="btn btn-primary" onclick="startExam('Leadership')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+            </div>
+
+            <div id="Mathematics" class="technology-grid" style="display: none;">
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-square-root-alt"></i>
+                </div>
+                <h4>Algebra</h4>
+                <p>Test your algebraic problem solving</p>
+                <button class="btn btn-primary" onclick="startExam('Algebra')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-chart-line"></i>
+                </div>
+                <h4>Statistics</h4>
+                <p>Evaluate your statistical analysis skills</p>
+                <button class="btn btn-primary" onclick="startExam('Statistics')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+
+              <div class="card">
+                <div class="icon" aria-hidden="true">
+                  <i class="fas fa-calculator"></i>
+                </div>
+                <h4>Calculus</h4>
+                <p>Assess your calculus knowledge</p>
+                <button class="btn btn-primary" onclick="startExam('Calculus')" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">Start Assessment</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Exam Interface (Hidden by default) -->
+          <div id="examInterface" class="exam-interface" style="display: none;">
+            <div class="exam-header">
+              <h3 id="examTitle">Assessment</h3>
+              <div class="exam-meta">
+                <span class="question-counter">Question <span id="currentQuestion">1</span> of <span id="totalQuestions">0</span></span>
+                <div class="progress-bar">
+                  <div class="progress-fill" id="progressFill"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="exam-card">
+              <div class="question-content">
+                <h4 id="questionText">Loading question...</h4>
+                <div class="options" id="optionsContainer">
+                  <!-- Options will be populated here -->
+                </div>
+              </div>
+
+              <div class="exam-actions">
+                <button class="btn btn-outline" id="prevBtn" onclick="previousQuestion()" disabled style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: transparent; color: #4f46e5; padding: 12px 24px; border-radius: 8px; border: 2px solid #6366f1; cursor: pointer; font-weight: 600;">
+                  <i class="fas fa-arrow-left"></i>
+                  Previous
+                </button>
+                
+                <button class="btn btn-primary" id="nextBtn" onclick="nextQuestion()" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">
+                  Next
+                  <i class="fas fa-arrow-right"></i>
+                </button>
+                
+                <button class="btn btn-success" id="submitBtn" onclick="submitExam()" style="display: none; background: #10b981; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">
+                  <i class="fas fa-check"></i>
+                  Submit Assessment
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Results Summary (Hidden by default) -->
+          <div id="resultsSummary" class="results-summary" style="display: none;">
+            <div class="summary-header">
+              <h3>Assessment Results</h3>
+              <div class="score-display">
+                <div class="score-circle">
+                  <span id="scorePercentage">0%</span>
+                </div>
+                <div class="score-details">
+                  <h4>Your Score</h4>
+                  <p><span id="correctAnswers">0</span> out of <span id="totalQuestionsResult">0</span> correct</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="summary-content">
+              <h4>Question Review</h4>
+              <div id="questionReview" class="question-review">
+                <!-- Question review will be populated here -->
+              </div>
+            </div>
+
+            <div class="summary-actions">
+              <button class="btn btn-primary" onclick="retakeExam()" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: #6366f1; color: white; padding: 12px 24px; border-radius: 8px; border: none; cursor: pointer; font-weight: 600;">
+                <i class="fas fa-redo"></i>
+                Retake Assessment
+              </button>
+              <button class="btn btn-outline" onclick="backToSelection()" style="display: inline-flex !important; visibility: visible !important; opacity: 1 !important; background: transparent; color: #4f46e5; padding: 12px 24px; border-radius: 8px; border: 2px solid #6366f1; cursor: pointer; font-weight: 600;">
+                <i class="fas fa-home"></i>
+                Back to Selection
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span class="brand-name">Hetero Nipuna</span>
+            <p>Excellence Through Expert Training</p>
+          </div>
+          
+          <div class="footer-links">
+            <div class="footer-section">
+              <h4>Quick Links</h4>
+              <a href="/">Home</a>
+              <a href="/exam">Assessments</a>
+              <a href="/about">About</a>
+              <a href="/admin">Admin</a>
+            </div>
+            
+            <div class="footer-section">
+              <h4>Training</h4>
+              <a href="/about">Our Approach</a>
+              <a href="/about">Infrastructure</a>
+              <a href="/about">Benefits</a>
+            </div>
+            
+            <div class="footer-section">
+              <h4>Contact</h4>
+              <a href="/admin">Admin Portal</a>
+              <a href="/about">About Us</a>
+              <a href="/">Training Center</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; <span id="currentYear">2024</span> Hetero Nipuna Training Center. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/exam.js"></script>
+  </body>
+</html>
+
+

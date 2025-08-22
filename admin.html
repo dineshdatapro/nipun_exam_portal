@@ -1,0 +1,182 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Admin • Hetero Nipuna Training Center</title>
+    <meta name="description" content="Admin console for managing training assessments and questions at Hetero Nipuna." />
+    <link rel="stylesheet" href="assets/css/styles.css" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  </head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar">
+      <div class="container">
+        <div class="nav-brand">
+          <div class="brand-logo">
+            <i class="fas fa-graduation-cap"></i>
+          </div>
+          <span class="brand-name">Hetero Nipuna</span>
+        </div>
+        
+        <div class="nav-menu">
+          <a href="/" class="nav-link">Home</a>
+          <a href="/exam" class="nav-link">Assessments</a>
+          <!-- <a href="/admin" class="nav-link active">Admin</a> -->
+          <a href="/about" class="nav-link">About</a>
+        </div>
+
+        <div class="nav-admin">
+          <a href="/admin" class="admin-login-btn">
+            <i class="fas fa-user-shield"></i>
+            <span>Admin Login</span>
+          </a>
+        </div>
+
+        <div class="nav-toggle">
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+    </nav>
+
+    <main>
+      <div class="container">
+        <div class="page-header">
+          <h1>Training Assessment Admin</h1>
+          <p class="page-subtitle">Manage skill assessment questions and training content.</p>
+        </div>
+
+        <div class="content">
+          <!-- Login Panel -->
+          <section class="panel" id="loginPanel">
+            <h3>Admin Login</h3>
+            <p class="hint" style="margin-top: 8px;">Default credentials: admin / admin123</p>
+            
+            <form class="form-grid" id="loginForm" style="margin-top: 12px;">
+              <div class="form-row">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required placeholder="Enter username" />
+              </div>
+              <div class="form-row">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter password" />
+              </div>
+              <div>
+                <button class="btn btn-primary" type="submit">Login</button>
+              </div>
+            </form>
+          </section>
+
+          <!-- Admin Dashboard (hidden until login) -->
+          <section class="panel hidden" id="adminDashboard">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+              <h3>Welcome, <span id="adminUsername"></span></h3>
+              <button class="btn btn-outline" id="logoutBtn" type="button">Logout</button>
+            </div>
+            
+            <form class="form-grid" id="questionForm">
+              <div class="form-row">
+                <label for="category">Main Category</label>
+                <select id="category" name="category" required onchange="updateTechnologyOptions()">
+                  <option value="">Select main category</option>
+                  <option value="Programming">Programming</option>
+                  <option value="Web Development">Web Development</option>
+                  <option value="Database">Database</option>
+                  <option value="General Knowledge">General Knowledge</option>
+                  <option value="Mathematics">Mathematics</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="technology">Technology/Skill Area</label>
+                <select id="technology" name="technology" required>
+                  <option value="">Select main category first</option>
+                </select>
+              </div>
+              <div class="form-row">
+                <label for="question">Assessment Question</label>
+                <textarea id="question" name="question_text" rows="3" required placeholder="Type your assessment question..."></textarea>
+              </div>
+              <div class="form-row">
+                <label>Answer Options</label>
+                <input type="text" id="optionA" name="option_a" required placeholder="Option A" />
+                <input type="text" id="optionB" name="option_b" required placeholder="Option B" />
+                <input type="text" id="optionC" name="option_c" required placeholder="Option C" />
+                <input type="text" id="optionD" name="option_d" required placeholder="Option D" />
+              </div>
+              <div class="form-row">
+                <label for="correctAnswer">Correct Answer</label>
+                <select id="correctAnswer" name="correct_answer" required>
+                  <option value="">Select correct answer</option>
+                  <option value="A">Option A</option>
+                  <option value="B">Option B</option>
+                  <option value="C">Option C</option>
+                  <option value="D">Option D</option>
+                </select>
+              </div>
+              <div>
+                <button class="btn btn-primary" type="submit">Add Assessment Question</button>
+              </div>
+            </form>
+
+            <!-- Question Bank -->
+            <div style="margin-top: 32px;">
+              <h3>Question Bank</h3>
+              <div id="questionBank">
+                <p class="hint">Questions will appear here after you add them.</p>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-content">
+          <div class="footer-brand">
+            <div class="brand-logo">
+              <i class="fas fa-graduation-cap"></i>
+            </div>
+            <span class="brand-name">Hetero Nipuna</span>
+            <p>Excellence Through Expert Training</p>
+          </div>
+          
+          <div class="footer-links">
+            <div class="footer-section">
+              <h4>Quick Links</h4>
+              <a href="/">Home</a>
+              <a href="/exam">Assessments</a>
+              <a href="/about">About</a>
+              <a href="/admin">Admin</a>
+            </div>
+            
+            <div class="footer-section">
+              <h4>Training</h4>
+              <a href="/about">Our Approach</a>
+              <a href="/about">Infrastructure</a>
+              <a href="/about">Benefits</a>
+            </div>
+            
+            <div class="footer-section">
+              <h4>Contact</h4>
+              <a href="/admin">Admin Portal</a>
+              <a href="/about">About Us</a>
+              <a href="/">Training Center</a>
+            </div>
+          </div>
+        </div>
+        
+        <div class="footer-bottom">
+          <p>&copy; <span id="currentYear">2024</span> Hetero Nipuna Training Center. All rights reserved.</p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="assets/js/main.js"></script>
+    <script src="assets/js/admin.js"></script>
+  </body>
+</html>
+
+
